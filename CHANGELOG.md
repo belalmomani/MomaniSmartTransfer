@@ -12,6 +12,9 @@ until this file has a section for its version.
 
 ## Unreleased
 
+- **Improved:** Ready for Google Play: privacy policy (docs/privacy-policy.html) linked from About; no self-update check in this build.
+- **Fixed:** Build no longer fails when lint tries to download Robolectric's native runtime; Gradle waits longer and retries downloads.
+
 ## 1.0.0 — 2026-10-27
 
 - **New:** Send several files at once; they go one after another, a failed file doesn't stop the rest, and Cancel says what was already sent.

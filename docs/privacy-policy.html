@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Momani Smart Transfer</title>
+<style>
+  :root { --bg:#fff; --fg:#1c1b1f; --accent:#00696B; --muted:#49454f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141218; --fg:#e6e0e9; --accent:#4fd8da; --muted:#cac4d0; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
+  h1 { color:var(--accent); font-size:1.8rem; } h2 { margin-top:2rem; font-size:1.2rem; color:var(--accent); }
+  p,li { color:var(--fg); } .muted { color:var(--muted); font-size:.9rem; }
+  hr { margin:3rem 0; border:0; border-top:1px solid var(--muted); opacity:.4; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main id="top">
+
+<h1>Privacy Policy</h1>
+<p class="muted">Momani Smart Transfer (<code>com.momani.smarttransfer</code>) · Last updated: 30 November 2026 · <a href="#ar">النسخة العربية</a></p>
+
+<p>Momani Smart Transfer is a free, open-source Android app that lets you manage your own Android TV from your phone: send files, install apps, turn off unwanted apps (debloat), use a remote and change TV settings. It talks to your TV directly over your home Wi-Fi network using Android Debug Bridge (ADB), after you pair your phone with the TV.</p>
+
+<p><strong>In short: we do not collect, store, sell or share your personal data. The app has no accounts, no ads, no analytics and no crash-reporting service. Everything the app knows stays on your phone and your TV.</strong></p>
+
+<h2>1. Who is responsible</h2>
+<p>The developer is Belal Momani (GitHub: <a href="https://github.com/belalmomani/MomaniSmartTransfer">belalmomani/MomaniSmartTransfer</a>). Contact: <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a>.</p>
+
+<h2>2. Data that stays on your phone</h2>
+<p>To work, the app keeps the following in its private storage on your phone. It is not uploaded to the developer or to any server, and it is excluded from Android cloud backup and device-to-device transfer.</p>
+<ul>
+  <li>An ADB key pair that identifies your phone to your TV. The private key never leaves the phone.</li>
+  <li>The TVs you connected to: their name, local network address and the nicknames or favorites you set.</li>
+  <li>A history of the changes the app made on each TV (for example, which apps it turned off), so you can undo them.</li>
+  <li>A transfer log: file names, sizes, times and results of files you sent to the TV.</li>
+  <li>Your settings, such as the remote's vibration setting, and cached public debloat lists.</li>
+</ul>
+<p>You can remove this data at any time: clear an entry or the whole log in Settings → Transfer log, or clear the app's storage, or uninstall the app. Clearing the log never deletes the files already copied to your TV.</p>
+
+<h2>3. Data exchanged with your TV</h2>
+<p>When you ask it to, the app sends files, APK files and commands to your own TV and reads information from it (model, Android version, installed apps, connected devices, who has ADB access). This travels only between your phone and your TV on your local network. It is not sent to the developer or to anyone else. Files you pick are read through Android's system file picker; the app has no access to your other files.</p>
+
+<h2>4. Internet connections</h2>
+<ul>
+  <li><strong>Debloat lists.</strong> The app downloads public lists of removable TV apps from GitHub (<code>raw.githubusercontent.com</code>). The request contains no account, no phone or TV identifier. As with any web request, GitHub can see your IP address, and the list file requested may correspond to your TV's model. See GitHub's privacy statement. You can point the app to your own list address in Settings.</li>
+  <li><strong>Links.</strong> Website, GitHub, privacy policy and demo-video links open in your browser; their own privacy policies apply.</li>
+  <li><strong>Report a problem.</strong> This opens a pre-filled GitHub issue page in your browser. The app shows you the full text first; nothing is sent unless you post it yourself with your own GitHub account. Serial numbers and device names that identify your TV are removed, and your own installed apps are only counted, not listed.</li>
+</ul>
+<p>The app does not contain advertising, analytics, tracking or crash-reporting libraries.</p>
+
+<h2>5. Permissions</h2>
+<ul>
+  <li><strong>Internet / network state:</strong> to download the lists in section 4 and to reach your TV over Wi-Fi.</li>
+  <li><strong>Local network access (Android 17+):</strong> to find and connect to TVs on your home network. It is used for nothing else.</li>
+</ul>
+
+<h2>6. Security</h2>
+<p>Connections to the TV use ADB's own authenticated protocol; the TV shows an approval prompt for your phone and you can review and remove who has access from inside the app. Do not enable wireless debugging on networks you do not trust.</p>
+
+<h2>7. Children</h2>
+<p>The app is not directed to children under 13 and does not knowingly collect information from anyone.</p>
+
+<h2>8. Your rights</h2>
+<p>Because the developer receives no personal data, there is nothing for the developer to access, correct or delete; you control all data on your devices as described in section 2. For any question, write to the email above.</p>
+
+<h2>9. Changes</h2>
+<p>If this policy changes, the new version will be published at this address with a new date.</p>
+
+<h2>10. Open source</h2>
+<p>The app is free software under the GNU GPL v3, based on <a href="https://github.com/man15h/tellyscope">Tellyscope</a>. You can read exactly what it does in the source code.</p>
+
+<hr>
+
+<div id="ar" dir="rtl" lang="ar">
+<h1>سياسة الخصوصية</h1>
+<p class="muted">Momani Smart Transfer (<code>com.momani.smarttransfer</code>) · آخر تحديث: 30 نوفمبر 2026 · <a href="#top">English</a></p>
+
+<p>«مُحمّد سمارت ترانسفر» تطبيق أندرويد مجاني ومفتوح المصدر يتيح لك التحكم بتلفزيون أندرويد الخاص بك من هاتفك: إرسال الملفات، تثبيت التطبيقات، إيقاف التطبيقات غير المرغوبة، استخدام الريموت وتغيير إعدادات التلفزيون. يتصل التطبيق بتلفزيونك مباشرة عبر شبكة الواي فاي المنزلية باستخدام ADB بعد أن تقوم بإقران هاتفك بالتلفزيون.</p>
+
+<p><strong>باختصار: نحن لا نجمع بياناتك الشخصية ولا نخزّنها ولا نبيعها ولا نشاركها. لا توجد حسابات ولا إعلانات ولا أدوات تحليل ولا خدمة تقارير أعطال. كل ما يعرفه التطبيق يبقى على هاتفك وتلفزيونك.</strong></p>
+
+<h2>1. المسؤول</h2>
+<p>المطوّر: بلال المومني (GitHub: <a href="https://github.com/belalmomani/MomaniSmartTransfer">belalmomani/MomaniSmartTransfer</a>). للتواصل: <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a>.</p>
+
+<h2>2. البيانات التي تبقى على هاتفك</h2>
+<p>يحفظ التطبيق في مساحته الخاصة على الهاتف ما يلي، ولا يُرفع إلى المطوّر ولا إلى أي خادم، ومستبعد من النسخ الاحتياطي السحابي ونقل البيانات بين الأجهزة:</p>
+<ul>
+  <li>زوج مفاتيح ADB يعرّف هاتفك لدى التلفزيون. المفتاح الخاص لا يغادر الهاتف أبداً.</li>
+  <li>التلفزيونات التي اتصلت بها: اسمها وعنوانها في الشبكة المحلية وما سمّيته أو فضّلته منها.</li>
+  <li>سجل بالتغييرات التي أجراها التطبيق على كل تلفزيون (مثل التطبيقات التي أوقفها) لتتمكن من التراجع عنها.</li>
+  <li>سجل التحويلات: أسماء الملفات وأحجامها وأوقاتها ونتائجها للملفات التي أرسلتها للتلفزيون.</li>
+  <li>إعداداتك، وقوائم التطبيقات العامة المخزّنة مؤقتاً.</li>
+</ul>
+<p>يمكنك حذفها في أي وقت: امسح عنصراً أو السجل كله من الإعدادات ← سجل التحويلات، أو امسح بيانات التطبيق، أو أزل التطبيق. مسح السجل لا يحذف الملفات المنسوخة إلى التلفزيون.</p>
+
+<h2>3. البيانات المتبادلة مع تلفزيونك</h2>
+<p>عندما تطلب ذلك، يرسل التطبيق ملفات وحزم APK وأوامر إلى تلفزيونك الخاص ويقرأ منه معلومات (الطراز، إصدار أندرويد، التطبيقات المثبتة، الأجهزة المتصلة، ومن لديه صلاحية ADB). يتم ذلك بين هاتفك وتلفزيونك داخل شبكتك المحلية فقط، ولا يُرسل إلى المطوّر ولا إلى أي جهة أخرى. تُقرأ الملفات التي تختارها عبر منتقي الملفات في النظام، ولا يملك التطبيق وصولاً إلى بقية ملفاتك.</p>
+
+<h2>4. الاتصال بالإنترنت</h2>
+<ul>
+  <li><strong>قوائم التنظيف:</strong> يحمّل التطبيق قوائم عامة بالتطبيقات القابلة للإزالة من GitHub (<code>raw.githubusercontent.com</code>). لا يحتوي الطلب على أي حساب أو معرّف للهاتف أو التلفزيون، لكن GitHub قد يرى عنوان IP الخاص بك، وقد يطابق اسم الملف المطلوب طراز تلفزيونك. تنطبق سياسة خصوصية GitHub. ويمكنك تحديد عنوان قوائمك الخاص من الإعدادات.</li>
+  <li><strong>الروابط:</strong> تُفتح روابط الموقع وGitHub وسياسة الخصوصية والفيديو في متصفحك، وتنطبق عليها سياساتها.</li>
+  <li><strong>الإبلاغ عن مشكلة:</strong> يفتح صفحة بلاغ جاهزة على GitHub في المتصفح بعد أن يعرض لك النص كاملاً؛ لا يُرسل شيء إلا إذا نشرته أنت بحسابك. تُزال الأرقام التسلسلية وأسماء الأجهزة المعرِّفة، ولا تُسرد تطبيقاتك المثبتة بل يُذكر عددها فقط.</li>
+</ul>
+<p>لا يحتوي التطبيق على إعلانات أو تحليلات أو تتبّع أو مكتبات تقارير أعطال.</p>
+
+<h2>5. الأذونات</h2>
+<ul>
+  <li><strong>الإنترنت وحالة الشبكة:</strong> لتحميل القوائم المذكورة أعلاه والوصول إلى التلفزيون عبر الواي فاي.</li>
+  <li><strong>الوصول إلى الشبكة المحلية (أندرويد 17+):</strong> للعثور على التلفزيونات في شبكتك المنزلية والاتصال بها، ولا يُستخدم لغير ذلك.</li>
+</ul>
+
+<h2>6. الأمان</h2>
+<p>يستخدم الاتصال بالتلفزيون بروتوكول ADB الموثّق؛ يعرض التلفزيون رسالة موافقة لهاتفك، ويمكنك من داخل التطبيق مراجعة من لديه صلاحية الوصول وإزالته. لا تفعّل التصحيح اللاسلكي على شبكات لا تثق بها.</p>
+
+<h2>7. الأطفال</h2>
+<p>التطبيق غير موجّه للأطفال دون 13 عاماً ولا يجمع معلومات من أي شخص عن علم.</p>
+
+<h2>8. حقوقك</h2>
+<p>لأن المطوّر لا يستلم أي بيانات شخصية، لا يوجد لديه ما يمكن الاطلاع عليه أو تصحيحه أو حذفه؛ وأنت تتحكم بكل البيانات على أجهزتك كما في القسم 2. لأي استفسار راسلنا على البريد أعلاه.</p>
+
+<h2>9. التغييرات</h2>
+<p>عند تغيير هذه السياسة تُنشر النسخة الجديدة على هذا العنوان بتاريخ جديد.</p>
+
+<h2>10. المصدر المفتوح</h2>
+<p>التطبيق برنامج حر برخصة GNU GPL v3 ومبني على <a href="https://github.com/man15h/tellyscope">Tellyscope</a>، ويمكنك الاطلاع على ما يفعله بالضبط في الشيفرة المصدرية.</p>
+</div>
+
+</main>
+</body>
+</html>

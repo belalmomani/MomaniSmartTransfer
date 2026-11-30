@@ -77,6 +77,13 @@ android {
     // The helpers' pure parts (BannerColors) are unit-tested like app code.
     sourceSets["test"].java.srcDir("src/helper/java")
 
+    lint {
+        // Lint's unit-test model resolves the whole test runtime (Robolectric's ~20 MB native
+        // jar). That download is what failed the build; tests are run by `test`, not by lint.
+        checkTestSources = false
+        ignoreTestSources = true
+    }
+
     testOptions {
         // Robolectric renders the screenshot tests (see ScreenshotTest).
         unitTests.isIncludeAndroidResources = true

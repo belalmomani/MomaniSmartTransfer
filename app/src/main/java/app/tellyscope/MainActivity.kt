@@ -45,7 +45,6 @@ import app.tellyscope.data.FakeDeviceSource
 import app.tellyscope.data.FoldBook
 import app.tellyscope.data.TransferLog
 import app.tellyscope.data.KeyHaptics
-import app.tellyscope.data.UpdateCheck
 import app.tellyscope.ui.AccessActions
 import app.tellyscope.ui.AccessScreen
 import app.tellyscope.ui.AdvancedScreen
@@ -101,7 +100,8 @@ class MainActivity : ComponentActivity() {
                                     TellyscopeViewModel(
                                         scenario?.let(::FakeDeviceSource) ?: AdbDeviceSource(applicationContext),
                                         AndroidPhoneStorage(applicationContext),
-                                        updates = if (scenario != null) null else updateCheck(),
+                                        // Google Play updates the app; a build from Play must not look for updates elsewhere.
+                                        updates = null,
                                         folds = FoldBook(File(filesDir, "folds.properties")),
                                         // Not in screenshots: the fake source has no real transfers to remember.
                                         transferLog = if (scenario != null) null else TransferLog(File(filesDir, "transfers.tsv")),
@@ -121,11 +121,6 @@ class MainActivity : ComponentActivity() {
     @Suppress("DEPRECATION") // the flags overload is API 33+
     private fun installedVersion() = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
 
-    private fun updateCheck(): UpdateCheck {
-        val version = installedVersion()
-        // Alpha builds install as com.momani.smarttransfer.alpha (app/build.gradle.kts).
-        return UpdateCheck(File(filesDir, "updates.properties"), version, alpha = packageName.endsWith(".alpha"))
-    }
 
     /**
      * Android 17 blocks LAN connections and mDNS for apps targeting 37 until the user grants
