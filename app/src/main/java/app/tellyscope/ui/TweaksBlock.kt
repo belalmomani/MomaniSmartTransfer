@@ -84,10 +84,10 @@ private fun ButtonRow(title: String, text: String, button: String, enabled: Bool
     }
 }
 
-/** AdGuard is filled in; any other DoT hostname works too. */
+/** A general-purpose resolver is filled in; any other DoT hostname works too. */
 @Composable
 private fun DnsDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
-    var host by rememberSaveable { mutableStateOf(TvSettings.ADGUARD) }
+    var host by rememberSaveable { mutableStateOf(TvSettings.DEFAULT_DNS) }
     val valid = Tweaks.isHostname(host.trim())
     AlertDialog(
         onDismissRequest = onDismiss,

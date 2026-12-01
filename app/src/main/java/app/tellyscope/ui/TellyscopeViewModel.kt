@@ -624,7 +624,7 @@ class TellyscopeViewModel(
         }
     }
 
-    /** Ad-blocking Private DNS through [host], or back to Automatic with null. */
+    /** Private DNS through [host], or back to Automatic with null. */
     fun setDns(host: String?) = change(Tweak.PRIVATE_DNS, TvSettings.dns(host))
 
     fun setFastAnimations(fast: Boolean) = change(Tweak.ANIMATIONS, TvSettings.animations(fast))
@@ -1360,7 +1360,7 @@ class TellyscopeViewModel(
 
     /** Types on the TV. Returns why it can't, or null once it's on its way. */
     fun type(text: String): String? {
-        if (!Remote.typeable(text)) return Copy.cantType(text)
+        if (!Remote.typeableText(text)) return Copy.cantType(text)
         val id = _state.value.selectedId ?: return null
         viewModelScope.launch {
             keys.withLock {

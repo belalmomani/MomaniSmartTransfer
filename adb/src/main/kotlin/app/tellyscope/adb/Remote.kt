@@ -40,8 +40,13 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         return r.exitCode == 0 && !r.output.contains("Error")
     }
 
-    /** Types [text] into whatever box has focus on the TV, through [keys] like [press]. Check [typeable] first. */
-    suspend fun type(text: String): Boolean = keys?.type(text) ?: (session.shell(typeCommand(text)).exitCode == 0)
+    /**
+     * Types [text] into whatever box has focus on the TV, through [keys] like [press]. Check
+     * [typeableText] first. The key helper types any text (Arabic included); without it only
+     * what `input text` can type works, and anything else answers false.
+     */
+    suspend fun type(text: String): Boolean =
+        keys?.type(text) ?: (typeable(text) && session.shell(typeCommand(text)).exitCode == 0)
 
     /**
      * Empties the focused text box on the TV. Only the key helper can (`input` has no Ctrl+A on
@@ -88,6 +93,10 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
          */
         fun typeable(text: String): Boolean =
             text.isNotEmpty() && text.length <= MAX_TEXT && text.all { it in ' '..'~' } && "%s" !in text
+
+        /** What the key helper can type: any text of one line, up to [MAX_TEXT] characters. */
+        fun typeableText(text: String): Boolean =
+            text.isNotEmpty() && text.length <= MAX_TEXT && text.none { it.isISOControl() }
 
         /** `input text` reads `%s` as a space, and the whole thing is single-quoted for the shell. */
         fun typeCommand(text: String): String {

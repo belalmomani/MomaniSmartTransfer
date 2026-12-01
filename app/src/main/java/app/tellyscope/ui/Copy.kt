@@ -400,13 +400,12 @@ object Copy {
     val SCREEN_ON_REFUSED get() = L.t("The TV's picture didn't come back on. Try again, or restart the TV.", "لم تعد صورة التلفزيون. حاول مجدداً أو أعد تشغيل التلفزيون.")
 
     fun cantType(text: String): String {
-        val odd = text.firstOrNull { it !in ' '..'~' }
+        val odd = text.firstOrNull { it.isISOControl() }
         return when {
             text.isEmpty() -> L.t("Type something first.", "اكتب شيئاً أولاً.")
             text.length > app.tellyscope.adb.Remote.MAX_TEXT -> L.t("That's too long to send in one go. Send up to ${app.tellyscope.adb.Remote.MAX_TEXT} characters at a time.", "هذا النص أطول من أن يُرسل دفعة واحدة. أرسل حتى ${app.tellyscope.adb.Remote.MAX_TEXT} حرفاً في المرة.")
             odd == '\n' || odd == '\t' -> L.t("The TV can only take one line at a time.", "يستطيع التلفزيون استقبال سطر واحد فقط في المرة.")
-            odd != null -> L.t("The TV can only type plain letters, numbers and symbols, not \u201c$odd\u201d.", "يستطيع التلفزيون كتابة الحروف والأرقام والرموز العادية فقط، وليس «$odd».")
-            else -> L.t("The TV reads \u201c%s\u201d as a space, so it can't type that.", "يقرأ التلفزيون «%s» كمسافة، فلا يستطيع كتابتها.")
+            else -> L.t("The TV can't type this text.", "لا يستطيع التلفزيون كتابة هذا النص.")
         }
     }
 
@@ -451,14 +450,14 @@ object Copy {
         else L.t("Taking a while. Some TVs turn network debugging off when they restart. If it doesn't come back, turn it on again in the TV's Developer options.", "الأمر يطول. بعض التلفزيونات توقف تصحيح الأخطاء عبر الشبكة عند إعادة التشغيل. إن لم يعد الاتصال فشغّله مجدداً من خيارات المطوّر في التلفزيون.")
 
     const val TWEAKS = "TV tweaks"
-    val DNS_TITLE get() = L.t("Block ads with Private DNS", "حظر الإعلانات بـ Private DNS")
-    fun dnsState(host: String?) = host?.let { L.t("On: $it", "مفعّل: $it") } ?: L.t("Off. Turn on to block ads and trackers in every app on the TV.", "متوقف. شغّله لحظر الإعلانات والمتتبعات في كل تطبيق على التلفزيون.")
+    val DNS_TITLE get() = L.t("Private DNS", "DNS خاص (Private DNS)")
+    fun dnsState(host: String?) = host?.let { L.t("On: $it", "مفعّل: $it") } ?: L.t("Off. Turn on to send the TV's address lookups through an encrypted DNS provider you choose.", "متوقف. شغّله لتوجيه طلبات العناوين في التلفزيون عبر مزوّد DNS مشفّر تختاره.")
     val DNS_TOO_OLD get() = L.t("Needs Android 9 or newer. This TV is older.", "يحتاج Android 9 أو أحدث. هذا التلفزيون أقدم.")
-    val DNS_DIALOG get() = L.t("Block ads on the whole TV?", "حظر الإعلانات على التلفزيون كله؟")
-    const val DNS_TEXT = "The TV will look up every address through this ad-blocking DNS provider. AdGuard is free and needs no account. " +
+    val DNS_DIALOG get() = L.t("Use Private DNS on the whole TV?", "استخدام Private DNS على التلفزيون كله؟")
+    const val DNS_TEXT = "The TV will look up every address through the encrypted DNS provider you enter below. Use a provider you trust. " +
         "Momani Smart Transfer then checks the TV can still look addresses up, and puts it back if not. Undo is in History."
     const val DNS_FIELD = "DNS provider"
-    val DNS_BAD get() = L.t("Enter a hostname like dns.adguard-dns.com. An IP address won't work here.", "أدخل اسم مضيف مثل dns.adguard-dns.com. عنوان IP لا يصلح هنا.")
+    val DNS_BAD get() = L.t("Enter a hostname like dns.google. An IP address won't work here.", "أدخل اسم مضيف مثل dns.google. عنوان IP لا يصلح هنا.")
     val DNS_CONFIRM get() = L.t("Turn on", "تشغيل")
     val ANIMATIONS_TITLE get() = L.t("Faster animations", "حركات أسرع")
     fun animationsState(scale: String?) =

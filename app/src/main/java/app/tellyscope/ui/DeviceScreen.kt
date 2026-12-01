@@ -102,7 +102,7 @@ data class DeviceActions(
     val advanced: () -> Unit = {},
     /** Opens the TV's own system update screen. */
     val checkUpdates: () -> Unit = {},
-    /** Ad-blocking Private DNS through the given hostname; null goes back to Automatic. */
+    /** Private DNS through the given hostname; null goes back to Automatic. */
     val setDns: (String?) -> Unit = {},
     val setFastAnimations: (Boolean) -> Unit = {},
     val clearCaches: () -> Unit = {},

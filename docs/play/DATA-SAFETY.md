@@ -20,8 +20,8 @@ If you ever add crash reporting, analytics or an update server, this form and do
 must be updated first.
 
 ## Other App content declarations
-- **Privacy policy URL:** `https://belalmomani.github.io/MomaniSmartTransfer/privacy-policy.html`
-  (enable GitHub Pages: Settings → Pages → Deploy from branch → `main` / `/docs`).
+- **Privacy policy URL:** `https://belalmomani.github.io/GitHubPages/momani-smart-transfer/privacy-policy.html`
+  (site repo belalmomani/GitHubPages → Settings → Pages → Deploy from branch → `main` / root).
 - **Ads:** No.
 - **Target audience:** 18+ (or 13+). Not "designed for children".
 - **News app / Health / Financial / Government:** No.
@@ -40,3 +40,5 @@ must be updated first.
 > access other apps' data. No login is required. Without a TV on the same Wi-Fi the app shows
 > its welcome, scan and "no TV found" screens. A short demo video is at: <ADD YOUR VIDEO LINK>.
 > Debloat disables (never uninstalls) packages the user reviews and confirms first, with a one-tap Restore.
+
+- **Data deletion page (optional but recommended):** `https://belalmomani.github.io/GitHubPages/momani-smart-transfer/delete-data.html`

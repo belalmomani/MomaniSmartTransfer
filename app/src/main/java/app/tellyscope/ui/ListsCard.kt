@@ -377,8 +377,9 @@ internal val REPO = RELEASES.removeSuffix("/releases")
 /** The project's GitHub Pages site: `https://OWNER.github.io/tellyscope/` for `github.com/OWNER/tellyscope`. */
 internal val SITE = REPO.removePrefix("https://github.com/").split('/').let { (owner, repo) -> "https://$owner.github.io/$repo/" }
 
-/** The privacy policy Google Play links to: docs/privacy-policy.html, served by the same GitHub Pages site. */
-internal val PRIVACY_POLICY = SITE + "privacy-policy.html"
+/** The official site (repo belalmomani/GitHubPages) and the privacy policy page Google Play links to. */
+internal const val OFFICIAL_SITE = "https://belalmomani.github.io/GitHubPages/momani-smart-transfer/"
+internal const val PRIVACY_POLICY = OFFICIAL_SITE + "privacy-policy.html"
 
 /** The demo video, the same one the README and the site play. */
 internal const val DEMO_VIDEO = "https://youtu.be/N_PeDw5GiCc"
@@ -398,7 +399,7 @@ fun AboutDialog(commit: String?, onDismiss: () -> Unit, version: String = instal
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Version $version", style = MaterialTheme.typography.titleSmall)
-                AboutLink("Website", SITE, browser::openUri)
+                AboutLink("Website", OFFICIAL_SITE, browser::openUri)
                 AboutLink("GitHub", REPO, browser::openUri)
                 AboutLink("Privacy policy", PRIVACY_POLICY, browser::openUri)
                 AboutLink("Watch the demo on YouTube", DEMO_VIDEO, browser::openUri)

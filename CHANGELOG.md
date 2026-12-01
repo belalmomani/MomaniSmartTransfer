@@ -12,6 +12,8 @@ until this file has a section for its version.
 
 ## Unreleased
 
+- **Improved:** Private DNS is described neutrally (no ad-blocking claims) and no longer offers AdGuard by default; you choose the provider.
+
 - **Improved:** Ready for Google Play: privacy policy (docs/privacy-policy.html) linked from About; no self-update check in this build.
 - **Fixed:** Build no longer fails when lint tries to download Robolectric's native runtime; Gradle waits longer and retries downloads.
 

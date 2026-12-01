@@ -74,6 +74,17 @@ class RemoteTest {
         assertFailsWith<IllegalArgumentException> { Remote.typeCommand("café") }
     }
 
+    @Test fun helperTypesAnyOneLineText() {
+        listOf("السلام عليكم", "café", "emoji 🙂", "100%sure").forEach { assertTrue(Remote.typeableText(it), it) }
+        listOf("", "line\nbreak", "tab\there", "x".repeat(Remote.MAX_TEXT + 1)).forEach { assertFalse(Remote.typeableText(it), it) }
+    }
+
+    @Test fun withoutTheHelperArabicIsRefused() = runTest {
+        val sh = FakeShell()
+        assertFalse(Remote(sh).type("السلام"))
+        assertEquals(emptyList(), sh.ran)
+    }
+
     @Test fun typeRunsTheQuotedCommand() = runTest {
         val sh = FakeShell()
         assertTrue(Remote(sh).type("hello there"))

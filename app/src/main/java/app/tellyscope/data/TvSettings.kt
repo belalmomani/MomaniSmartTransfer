@@ -6,8 +6,11 @@ import app.tellyscope.adb.Tweak
 
 /** What each TV tweak writes, and how History names it afterwards. */
 object TvSettings {
-    /** AdGuard's public ad-blocking resolver: what the ad-blocking switch offers first. */
+    /** A sample resolver hostname, kept for tests and screenshots. */
     const val ADGUARD = "dns.adguard-dns.com"
+
+    /** What the Private DNS dialog offers first. Any other DNS-over-TLS hostname works too. */
+    const val DEFAULT_DNS = "dns.google"
     const val FAST = "0.5"
     /** History's name for a cache clear: "Cleared app caches". */
     const val CACHES = "app caches"

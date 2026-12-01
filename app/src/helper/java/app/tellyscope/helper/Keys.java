@@ -22,7 +22,7 @@ import java.lang.reflect.Method;
  * {@code 0} when it didn't. Prints {@code ready} first. Only key codes are read, so nothing typed
  * reaches a shell. The argument is the jar's own path, deleted once the helper is up; it exits at
  * the end of stdin. A line starting with {@code t} is text instead: the rest is typed the way
- * {@code input text} types it, one key press per character. {@code p0} turns the TV's picture off
+ * {@code input text} types it, one key press per character; characters with no key, such as Arabic, are sent as text. {@code p0} turns the TV's picture off
  * and {@code p2} back on, through SurfaceFlinger: the TV stays awake, so ADB stays connected, and
  * the picture stays off after the helper exits.
  */
@@ -102,15 +102,29 @@ public final class Keys {
         }
     }
 
-    /** Null from getEvents means a character the keymap has no key for. */
+    /**
+     * A character the keymap has a key for is pressed like {@code input text} does. Any other
+     * (Arabic, accents, emoji) goes in as a text event, which the focused box receives as typed text.
+     */
     private static boolean type(Object manager, Method inject, KeyCharacterMap keymap, String text) {
         try {
-            KeyEvent[] events = keymap.getEvents(text.toCharArray());
-            if (events == null) return false;
-            for (KeyEvent e : events) {
-                KeyEvent now = KeyEvent.changeTimeRepeat(e, SystemClock.uptimeMillis(), 0);
-                now.setSource(InputDevice.SOURCE_KEYBOARD);
-                if (!(Boolean) inject.invoke(manager, now, WAIT_FOR_FINISH)) return false;
+            int i = 0;
+            while (i < text.length()) {
+                int n = Character.charCount(text.codePointAt(i));
+                String ch = text.substring(i, i + n);
+                i += n;
+                KeyEvent[] events = n == 1 ? keymap.getEvents(ch.toCharArray()) : null;
+                if (events != null) {
+                    for (KeyEvent e : events) {
+                        KeyEvent now = KeyEvent.changeTimeRepeat(e, SystemClock.uptimeMillis(), 0);
+                        now.setSource(InputDevice.SOURCE_KEYBOARD);
+                        if (!(Boolean) inject.invoke(manager, now, WAIT_FOR_FINISH)) return false;
+                    }
+                } else {
+                    KeyEvent e = new KeyEvent(SystemClock.uptimeMillis(), ch, KeyCharacterMap.VIRTUAL_KEYBOARD, 0);
+                    e.setSource(InputDevice.SOURCE_KEYBOARD);
+                    if (!(Boolean) inject.invoke(manager, e, WAIT_FOR_FINISH)) return false;
+                }
             }
             return true;
         } catch (Throwable t) {
