@@ -1,15 +1,10 @@
 # Play submission checklist
 
-- [ ] Build passes: `./gradlew build` (CI), then run the **Play bundle** workflow to get the signed .aab
-- [x] Launcher icon replaced (adaptive icon in app/src/main/res/drawable-nodpi + gradient background). Play icon + feature graphic: docs/play/assets
-- [ ] Privacy policy URL set (Store settings and Data safety): https://belalmomani.github.io/GitHubPages/momani-smart-transfer/privacy-policy.html
-- [ ] Data safety form filled as in DATA-SAFETY.md; content rating questionnaire; target audience 18+ (not for children)
-- [ ] Store listing from STORE-LISTING.md. No other companies' logos or brand names in the title, icon, screenshots or feature graphic
-- [ ] Screenshots from the real app (phone), without YouTube/Netflix/Google logos on screen
-- [ ] "App access" notes + short demo video link (see DATA-SAFETY.md, Reviewer notes)
-- [ ] New personal developer account (created after 13 Nov 2023): closed test with 12+ testers for 14 continuous days, then apply for production
-- [ ] Re-check the current Developer Program Policies and Android developer verification requirements before submitting
-- [ ] Keep: NOTICE, LICENSE and the "based on Tellyscope" credit; source code stays public (GPL-3.0)
-
-Already handled in this build: no self-update check, no ads/analytics, Private DNS described neutrally (no ad-blocking claims),
-Debloat reviewable and reversible, ADB helper code bundled in the app (nothing executable is downloaded).
+- [ ] `./gradlew :app:assembleDebug` builds and the app connects to a real TV (see docs/ROADMAP.md, "Unverified")
+- [ ] Run the **Play bundle** workflow for the signed .aab (needs the RELEASE_* secrets)
+- [ ] Privacy policy URL: https://belalmomani.github.io/GitHubPages/momani-smart-transfer/privacy-policy.html (update the site text to match this version)
+- [ ] Data safety form: see DATA-SAFETY.md. If AdMob is added: ads = Yes, collects Device or other IDs (advertising ID), shared with Google
+- [ ] Store listing from STORE-LISTING.md; real phone screenshots without other companies' logos; icon + feature graphic in docs/play/assets
+- [ ] New personal developer account: closed test with 12+ testers for 14 continuous days before production
+- [ ] Re-check current Google Play Developer Program Policies and Android developer verification requirements
+- [ ] Ads rules when added: no interstitial during transfers or remote use, always dismissible, UMP consent for the EU

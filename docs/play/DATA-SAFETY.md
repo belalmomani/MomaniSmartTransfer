@@ -1,8 +1,6 @@
 # Google Play — Data safety form answers
 
-Play Console → App content → Data safety. These answers match the code (no analytics/ads/accounts;
-data stays on the phone and the user's own TV; the only internet traffic is the public debloat
-list download from GitHub, links opened in the browser and a user-posted GitHub issue).
+Play Console → App content → Data safety. These answers match the code (version 2.0.0-alpha1: no analytics/ads/accounts; data stays on the phone and the user's own TV; the app makes no internet requests of its own).
 
 | Question | Answer |
 |---|---|
@@ -42,3 +40,6 @@ must be updated first.
 > Debloat disables (never uninstalls) packages the user reviews and confirms first, with a one-tap Restore.
 
 - **Data deletion page (optional but recommended):** `https://belalmomani.github.io/GitHubPages/momani-smart-transfer/delete-data.html`
+
+
+> Version 2 has no ads yet. When AdMob is added, change: Ads = Yes; Data collected = Device or other IDs (advertising ID), for Advertising; shared with Google; and update the privacy policy.
