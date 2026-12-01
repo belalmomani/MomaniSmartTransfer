@@ -1,7 +1,7 @@
 # Play submission checklist
 
 - [ ] Build passes: `./gradlew build` (CI), then run the **Play bundle** workflow to get the signed .aab
-- [ ] Replace the launcher icon (still Tellyscope's telescope) with your own logo (mipmap/drawable in app/src/main/res)
+- [x] Launcher icon replaced (adaptive icon in app/src/main/res/drawable-nodpi + gradient background). Play icon + feature graphic: docs/play/assets
 - [ ] Privacy policy URL set (Store settings and Data safety): https://belalmomani.github.io/GitHubPages/momani-smart-transfer/privacy-policy.html
 - [ ] Data safety form filled as in DATA-SAFETY.md; content rating questionnaire; target audience 18+ (not for children)
 - [ ] Store listing from STORE-LISTING.md. No other companies' logos or brand names in the title, icon, screenshots or feature graphic
