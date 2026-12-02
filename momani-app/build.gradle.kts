@@ -3,6 +3,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// The sources live in momani-app/, but build tools (and CI) look for the APK in app/build/outputs/.
+layout.buildDirectory.set(rootProject.layout.projectDirectory.dir("app/build"))
+
 android {
     namespace = "com.momani.smarttransfer"
     compileSdk = 37
