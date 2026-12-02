@@ -5,10 +5,19 @@ Phase 2 (done, untested on a TV): install APK / split APKs / .apks .xapk .apkm b
 this app turned off, core system apps protected); persistent transfer log; Arabic typing through a helper that runs on the TV
 (the app pushes its own APK once and runs `app_process ... TextInjector`; needs Android 11+ style shell access and may fail on some TVs).
 
+Phase 3 (done, untested on a TV): Android 11+ pairing (own SPAKE2), favorites, send speed / time left / SHA-256 check,
+Tweaks tab (Private DNS with automatic rollback, faster animations, clear caches, screenshot to the phone, list of trusted ADB keys), About with privacy links.
+
+## Still missing compared with the old (GPL) app
+- Debloat lists (cleanyourtv) layered on the Apps tab; detailed change history with per-item Undo
+- Remote app dock (favorite apps row)
+- "Report a problem" (prefilled GitHub issue), welcome screen, TV/streaming-stick icons
+- Default launcher switch, connected devices list, removing a trusted key from inside the app
+- Instrumented/unit tests beyond SPAKE2
+
 ## Next steps, in order
-1. **Pairing (Android 11+).** Kadb's pairing needs spake2-java (GPL-3.0), which is excluded here. Options:
-   (a) ask the spake2-java author for an Apache-2.0/MIT licence; (b) write a SPAKE2 (Ed25519, AOSP-compatible) implementation
-   behind `adb/Pairing.kt` and verify it against real TVs. Until then the app only connects to already-authorised TVs.
+1. **Pairing (Android 11+)** - DONE, untested on a TV: our own Apache-2.0 SPAKE2 (checked against RFC 8032 curve vectors and Alice/Bob agreement in unit tests)
+   plugged in under Kadb's pairing code. Verify on a real TV; if Kadb's call into the SPAKE2 classes differs, see docs/PAIRING.md.
 2. **Debloat lists.** Optional curated lists (cleanyourtv, MIT) layered on the Apps tab, shown for review before applying.
 3. **Tweaks, Who has access, Connected devices, favorites.**
 4. **Hardening of phase 2** after real-TV testing (install edge cases, helper on Android 14+).

@@ -1,0 +1,15 @@
+Files and folders of the OLD project (Tellyscope fork) that are safe to delete. The new build ignores them, but removing them
+keeps the repository clean and avoids mixing GPL code into the new Apache-2.0 project.
+
+Delete (from the repository root):
+  app/            (old module, replaced by momani-app/)
+  adb/            (old ADB module)
+  cli/            (old command-line tool, if present)
+  NOTICE.old, CHANGELOG.md, MomaniSmartTransfer.txt, SECURITY.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md  (if present)
+  docs/index.html, docs/site, docs/badges, docs/logo, docs/privacy-policy.html  (old Tellyscope site; your real site is the GitHubPages repo)
+  .github/workflows/release.yml  (old release workflow; use play-bundle.yml)
+
+Quick way on a computer (run in the repository folder, then commit):
+  git tag legacy-gpl-1.0 && git push origin legacy-gpl-1.0     # keep the old version reachable first
+  git rm -r --ignore-unmatch app adb cli docs/index.html docs/site docs/badges docs/logo docs/privacy-policy.html CHANGELOG.md MomaniSmartTransfer.txt .github/workflows/release.yml
+  git commit -m "Remove old GPL project files" && git push

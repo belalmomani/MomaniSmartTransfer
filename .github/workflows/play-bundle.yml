@@ -46,6 +46,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: MomaniSmartTransfer-play-aab
-          path: app/build/outputs/bundle/release/*.aab
+          path: momani-app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30

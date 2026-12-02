@@ -12,6 +12,8 @@ Control your own Android TV or Google TV from your phone, over your home Wi-Fi.
 - Install apps (APK or app bundles) on the TV
 - Turn off apps you don't want, and restore them anytime
 - Finds TVs on your network automatically, or connect by address
+- Faster-animation, Private DNS and screenshot tweaks
+- Pair with Android 11+ TVs using the pairing code
 - English and Arabic (right-to-left)
 
 Turn on Developer options > Wireless debugging on the TV, keep both devices on the same Wi-Fi, and connect.

@@ -9,3 +9,5 @@ history under the tag `legacy-gpl-1.0` (create it before replacing the files: `g
 - Build: `./gradlew :app:assembleDebug` (JDK 17+, Android SDK 37)
 - Roadmap and known gaps: `docs/ROADMAP.md`
 - Play submission: `docs/play/`
+
+> The Android module lives in `momani-app/` (Gradle module `:app`). If your repository still has the old `app/`, `adb/`, `cli/` folders, delete them: see `CLEAN-OLD-FILES.txt`.
