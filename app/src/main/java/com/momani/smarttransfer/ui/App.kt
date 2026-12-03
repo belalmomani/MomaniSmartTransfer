@@ -24,9 +24,14 @@ import com.momani.smarttransfer.R
 fun App(vm: MainViewModel, onRequestLocalNetwork: () -> Unit) {
     MomaniTheme {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            Crossfade(vm.session != null, label = "screen") { connected ->
-                if (connected) DeviceScreen(vm) else HomeScreen(vm, onRequestLocalNetwork)
+            if (vm.showWelcome) {
+                WelcomeScreen(onStart = vm::dismissWelcome)
+            } else {
+                Crossfade(vm.session != null, label = "screen") { connected ->
+                    if (connected) DeviceScreen(vm) else HomeScreen(vm, onRequestLocalNetwork)
+                }
             }
+            if (vm.showReport) ReportDialog(vm)
             vm.busy?.let { text ->
                 Dialog(onDismissRequest = {}, properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)) {
                     Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surface, tonalElevation = 6.dp) {

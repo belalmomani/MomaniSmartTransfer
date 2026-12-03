@@ -45,3 +45,25 @@ class TransferLog(context: Context) {
         const val SEP = "\u0001"
     }
 }
+
+/** The apps pinned on the remote's dock, per TV, in the order the user added them. */
+class DockStore(context: Context) {
+    private val prefs = context.getSharedPreferences("dock", Context.MODE_PRIVATE)
+
+    fun list(host: String): List<String> = prefs.getString(host, "").orEmpty().lines().filter { it.isNotBlank() }
+
+    fun toggle(host: String, pkg: String): List<String> {
+        val now = list(host)
+        val next = if (pkg in now) now - pkg else now + pkg
+        prefs.edit().putString(host, next.joinToString("\n")).apply()
+        return next
+    }
+}
+
+/** First-run flag for the welcome screen. */
+class Onboarding(context: Context) {
+    private val prefs = context.getSharedPreferences("onboarding", Context.MODE_PRIVATE)
+    var done: Boolean
+        get() = prefs.getBoolean("done", false)
+        set(v) { prefs.edit().putBoolean("done", v).apply() }
+}

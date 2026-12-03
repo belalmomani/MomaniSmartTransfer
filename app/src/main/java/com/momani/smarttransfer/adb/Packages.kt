@@ -31,3 +31,16 @@ suspend fun AdbSession.setEnabled(pkg: String, enabled: Boolean): Boolean {
     val cmd = if (enabled) "pm enable --user 0 $pkg" else "pm disable-user --user 0 $pkg"
     return shell(cmd).let { it.ok && !it.output.contains("Exception") }
 }
+
+/** Apps the user installed (not part of the firmware). */
+suspend fun AdbSession.listUserPackages(): List<String> = shell("pm list packages -3").output.packages().sorted()
+
+/** Opens an app on the TV: as a TV app first, then as a normal launcher app. Returns false if neither exists. */
+suspend fun AdbSession.launchApp(pkg: String): Boolean {
+    require(PACKAGE_NAME.matches(pkg)) { "bad package name" }
+    for (category in listOf("android.intent.category.LEANBACK_LAUNCHER", "android.intent.category.LAUNCHER")) {
+        val out = shell("monkey -p $pkg -c $category 1")
+        if (out.ok && !out.output.contains("No activities found") && !out.output.contains("Error")) return true
+    }
+    return false
+}

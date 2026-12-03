@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -165,6 +166,7 @@ private fun RemoteTab(vm: MainViewModel) {
             ActionKey(AppIcons.Play, stringResource(R.string.key_play)) { press(RemoteKey.PLAY_PAUSE) }
             ActionKey(AppIcons.Power, stringResource(R.string.key_power), danger = true) { press(RemoteKey.POWER) }
         }
+        DockCard(vm)
         SoftCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconTile(AppIcons.Keyboard)
@@ -315,6 +317,42 @@ private fun AppsTab(vm: MainViewModel) {
                 }
             }
         }
+        item {
+            SoftCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconTile(AppIcons.Shield)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.lists_title), style = MaterialTheme.typography.titleMedium)
+                }
+                Text(stringResource(R.string.lists_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val name = vm.suggestedName
+                if (name != null) {
+                    Chip(stringResource(R.string.lists_active, name), Brand.Ok)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PrimaryButton(stringResource(R.string.lists_select), vm::selectSuggested, enabled = vm.apps.isNotEmpty())
+                        TonalButton(stringResource(R.string.lists_clear), vm::clearSuggestions)
+                    }
+                    if (vm.apps.isEmpty()) Text(stringResource(R.string.lists_load_first), style = MaterialTheme.typography.bodySmall)
+                } else {
+                    PrimaryButton(stringResource(R.string.lists_find), vm::findLists)
+                }
+            }
+        }
+        if (vm.restorable.isNotEmpty()) item {
+            SoftCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconTile(AppIcons.Refresh)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.history_title, vm.restorable.size), style = MaterialTheme.typography.titleMedium)
+                }
+                vm.restorable.forEach { pkg ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(pkg, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        TextButton(onClick = { vm.restoreOne(pkg) }) { Text(stringResource(R.string.history_restore)) }
+                    }
+                }
+            }
+        }
         if (vm.apps.isNotEmpty()) {
             item {
                 OutlinedTextField(
@@ -342,6 +380,7 @@ private fun AppsTab(vm: MainViewModel) {
                                 Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                                     Text(app.pkg, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        if (app.pkg in vm.suggested) Chip(stringResource(R.string.tag_suggested), Brand.Ok)
                                         if (app.system) Chip(stringResource(R.string.tag_system), MaterialTheme.colorScheme.secondary)
                                         if (app.disabled) Chip(stringResource(R.string.tag_off), Brand.Warn)
                                         if (app.isProtected) Chip(stringResource(R.string.tag_protected), Brand.Bad)
@@ -365,6 +404,28 @@ private fun AppsTab(vm: MainViewModel) {
             },
             confirmButton = { PrimaryButton(stringResource(R.string.install), vm::confirmInstall) },
             dismissButton = { TextButton(onClick = vm::cancelInstall) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+    vm.listFolders?.let { folders ->
+        var query by rememberSaveable { mutableStateOf("") }
+        val shownFolders = folders.filter { query.isBlank() || it.contains(query.trim(), ignoreCase = true) }.take(40)
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = vm::closeLists,
+            shape = MaterialTheme.shapes.extraLarge,
+            title = { Text(stringResource(R.string.lists_pick_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.lists_pick_hint), style = MaterialTheme.typography.bodySmall)
+                    OutlinedTextField(query, { query = it }, singleLine = true, shape = MaterialTheme.shapes.medium, placeholder = { Text(stringResource(R.string.filter)) }, modifier = Modifier.fillMaxWidth())
+                    Column(Modifier.height(280.dp).verticalScroll(rememberScrollState())) {
+                        shownFolders.forEach { f ->
+                            Text(f, Modifier.fillMaxWidth().clickable { vm.chooseList(f) }.padding(vertical = 12.dp), style = MaterialTheme.typography.bodyMedium)
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = vm::closeLists) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -438,5 +499,66 @@ private fun TweaksTab(vm: MainViewModel) {
                 if (keys != null && keys.isEmpty()) Text(stringResource(R.string.access_none), style = MaterialTheme.typography.bodyMedium)
             }
         }
+        item {
+            SoftCard {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconTile(AppIcons.Info)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(R.string.help_title), style = MaterialTheme.typography.titleMedium)
+                }
+                Text(stringResource(R.string.help_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                TonalButton(stringResource(R.string.report_title), vm::openReport)
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Dock
+
+private fun appLabel(pkg: String): String =
+    pkg.substringAfterLast('.').replace('_', ' ').replaceFirstChar { it.uppercase() }
+
+@Composable
+private fun DockCard(vm: MainViewModel) {
+    SoftCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconTile(AppIcons.Apps)
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.dock_title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            TextButton(onClick = vm::showDockPicker) { Text(stringResource(R.string.dock_edit)) }
+        }
+        if (vm.dock.isEmpty()) {
+            Text(stringResource(R.string.dock_empty), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                vm.dock.forEach { pkg ->
+                    Surface(onClick = { vm.openDockApp(pkg) }, shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                        Text(appLabel(pkg), Modifier.padding(horizontal = 16.dp, vertical = 12.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer, maxLines = 1)
+                    }
+                }
+            }
+        }
+    }
+    vm.dockPicker?.let { all ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = vm::closeDockPicker,
+            shape = MaterialTheme.shapes.extraLarge,
+            title = { Text(stringResource(R.string.dock_pick_title)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    if (all.isEmpty()) Text(stringResource(R.string.dock_none_installed))
+                    all.forEach { pkg ->
+                        Row(Modifier.fillMaxWidth().clickable { vm.toggleDock(pkg) }, verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(checked = pkg in vm.dock, onCheckedChange = { vm.toggleDock(pkg) })
+                            Column {
+                                Text(appLabel(pkg), style = MaterialTheme.typography.bodyMedium)
+                                Text(pkg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = vm::closeDockPicker) { Text(stringResource(R.string.ok)) } },
+        )
     }
 }

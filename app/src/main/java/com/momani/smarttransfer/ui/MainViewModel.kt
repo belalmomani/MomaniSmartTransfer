@@ -16,12 +16,17 @@ import com.momani.smarttransfer.R
 import com.momani.smarttransfer.adb.AdbSession
 import com.momani.smarttransfer.adb.ApkInstaller
 import com.momani.smarttransfer.adb.ApkPackage
+import com.momani.smarttransfer.adb.DebloatLists
+import com.momani.smarttransfer.adb.launchApp
+import com.momani.smarttransfer.adb.listUserPackages
 import com.momani.smarttransfer.adb.TextInput
 import com.momani.smarttransfer.adb.Tweaks
 import com.momani.smarttransfer.adb.TvApp
 import com.momani.smarttransfer.adb.listApps
 import com.momani.smarttransfer.adb.setEnabled
 import com.momani.smarttransfer.data.DisabledStore
+import com.momani.smarttransfer.data.DockStore
+import com.momani.smarttransfer.data.Onboarding
 import com.momani.smarttransfer.data.LogEntry
 import com.momani.smarttransfer.data.TransferLog
 import com.momani.smarttransfer.adb.DeviceInfo
@@ -46,6 +51,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val installer = ApkInstaller(app)
     private val disabledStore = DisabledStore(app)
     private val logStore = TransferLog(app)
+    private val dockStore = DockStore(app)
+    private val onboarding = Onboarding(app)
     private val pairing: Pairing = KadbPairing(app)
     private var scanJob: Job? = null
 
@@ -69,6 +76,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val selected = mutableStateListOf<String>()
     var pendingInstall by mutableStateOf<ApkPackage?>(null); private set
     var restorable by mutableStateOf<List<String>>(emptyList()); private set
+
+    var showWelcome by mutableStateOf(!onboarding.done); private set
+    var showReport by mutableStateOf(false); private set
+
+    var dock by mutableStateOf<List<String>>(emptyList()); private set
+    var dockPicker by mutableStateOf<List<String>?>(null); private set
+
+    var listFolders by mutableStateOf<List<String>?>(null); private set
+    var suggested by mutableStateOf<Set<String>>(emptySet()); private set
+    var suggestedName by mutableStateOf<String?>(null); private set
 
     var dns by mutableStateOf<Tweaks.Dns?>(null); private set
     var dnsHost by mutableStateOf("dns.google")
@@ -105,6 +122,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 current = tv
                 info = i
                 restorable = disabledStore.list(tv.host)
+                dock = dockStore.list(tv.host)
                 store.save(tv.copy(name = i?.title?.takeIf { it.isNotBlank() } ?: tv.name))
                 saved = store.load()
                 stopScan()
@@ -138,6 +156,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         apps = emptyList()
         selected.clear()
         dns = null
+        dock = emptyList()
+        dockPicker = null
+        suggested = emptySet()
+        suggestedName = null
         accessKeys = null
         accessLoaded = false
         startScan()
@@ -367,6 +389,83 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             accessKeys = runCatching { Tweaks.authorizedKeys(s) }.getOrNull()
             accessLoaded = true
+        }
+    }
+
+    fun dismissWelcome() {
+        onboarding.done = true
+        showWelcome = false
+    }
+
+    fun openReport() { showReport = true }
+    fun closeReport() { showReport = false }
+
+    // ---- remote dock ----
+    fun openDockApp(pkg: String) {
+        val s = session ?: return
+        viewModelScope.launch { if (!runCatching { s.launchApp(pkg) }.getOrDefault(false)) message = str(R.string.app_not_openable) }
+    }
+
+    fun showDockPicker() {
+        val s = session ?: return
+        viewModelScope.launch {
+            busy = str(R.string.working)
+            dockPicker = runCatching { s.listUserPackages() }.getOrElse { message = str(R.string.apps_failed); null }
+            busy = null
+        }
+    }
+
+    fun toggleDock(pkg: String) {
+        val host = current?.host ?: return
+        dock = dockStore.toggle(host, pkg)
+    }
+
+    fun closeDockPicker() { dockPicker = null }
+
+    // ---- debloat lists ----
+    fun findLists() {
+        viewModelScope.launch {
+            busy = str(R.string.working)
+            listFolders = runCatching { DebloatLists.rank(DebloatLists.folders(), info) }
+                .getOrElse { message = str(R.string.lists_failed); null }
+            busy = null
+        }
+    }
+
+    fun closeLists() { listFolders = null }
+
+    fun chooseList(folder: String) {
+        viewModelScope.launch {
+            busy = str(R.string.working)
+            runCatching { DebloatLists.packages(folder) }
+                .onSuccess {
+                    suggested = it.toSet()
+                    suggestedName = folder
+                    listFolders = null
+                    if (apps.isEmpty()) loadApps()
+                }
+                .onFailure { message = str(R.string.lists_failed) }
+            busy = null
+        }
+    }
+
+    fun clearSuggestions() {
+        suggested = emptySet()
+        suggestedName = null
+    }
+
+    fun selectSuggested() {
+        selected.clear()
+        selected += apps.filter { it.pkg in suggested && !it.isProtected && !it.disabled }.map { it.pkg }
+    }
+
+    fun restoreOne(pkg: String) {
+        val s = session ?: return
+        val host = current?.host ?: return
+        viewModelScope.launch {
+            if (runCatching { s.setEnabled(pkg, true) }.getOrDefault(false)) disabledStore.remove(host, pkg) else message = str(R.string.key_failed)
+            restorable = disabledStore.list(host)
+            loadApps()
         }
     }
 

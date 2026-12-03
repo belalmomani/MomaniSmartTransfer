@@ -15,3 +15,6 @@ This product includes software developed by third parties:
   Project's adb pairing code (Apache-2.0). No code from spake2-java (GPL-3.0) is used.
 
 - Icon shapes in ui/Icons.kt follow the Feather icon set (https://feathericons.com), MIT License, Copyright (c) 2013-2023 Cole Bemis.
+
+- cleanyourtv (https://github.com/Gathin23/cleanyourtv, MIT License, Copyright (c) Gathin): the app can download the community
+  debloat lists in its examples/ folder and shows them for the user to review. No code or list content is bundled in the app.

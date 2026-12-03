@@ -8,12 +8,11 @@ this app turned off, core system apps protected); persistent transfer log; Arabi
 Phase 3 (done, untested on a TV): Android 11+ pairing (own SPAKE2), favorites, send speed / time left / SHA-256 check,
 Tweaks tab (Private DNS with automatic rollback, faster animations, clear caches, screenshot to the phone, list of trusted ADB keys), About with privacy links.
 
+Phase 4 (done, untested on a TV): suggested debloat lists (cleanyourtv, downloaded on demand and reviewed by the user), per-app Restore history,
+remote "My apps" dock, Report a problem (prefilled GitHub issue), first-run welcome screen, more unit tests.
+
 ## Still missing compared with the old (GPL) app
-- Debloat lists (cleanyourtv) layered on the Apps tab; detailed change history with per-item Undo
-- Remote app dock (favorite apps row)
-- "Report a problem" (prefilled GitHub issue), welcome screen, TV/streaming-stick icons
-- Default launcher switch, connected devices list, removing a trusted key from inside the app
-- Instrumented/unit tests beyond SPAKE2
+- Default launcher switch, connected devices list, removing a trusted key from inside the app, TV/streaming-stick icons per device type
 
 ## Next steps, in order
 1. **Pairing (Android 11+)** - DONE, untested on a TV: our own Apache-2.0 SPAKE2 (checked against RFC 8032 curve vectors and Alice/Bob agreement in unit tests)

@@ -126,7 +126,7 @@ fun HomeScreen(vm: MainViewModel, onRequestLocalNetwork: () -> Unit) {
         }
     }
 
-    if (showAbout) AboutDialog { showAbout = false }
+    if (showAbout) AboutDialog(onDismiss = { showAbout = false }, onReport = { showAbout = false; vm.openReport() })
 
     pairTarget?.let {
         var code by rememberSaveable { mutableStateOf("") }
@@ -169,7 +169,7 @@ private fun StepsCard(modifier: Modifier) {
 }
 
 @Composable
-fun AboutDialog(onDismiss: () -> Unit) {
+fun AboutDialog(onDismiss: () -> Unit, onReport: () -> Unit) {
     val context = LocalContext.current
     val uri = LocalUriHandler.current
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
@@ -184,6 +184,7 @@ fun AboutDialog(onDismiss: () -> Unit) {
                 TextButton(onClick = { uri.openUri(SITE) }) { Text(stringResource(R.string.about_website)) }
                 TextButton(onClick = { uri.openUri(SITE + "privacy-policy.html") }) { Text(stringResource(R.string.about_privacy)) }
                 TextButton(onClick = { uri.openUri(SITE + "delete-data.html") }) { Text(stringResource(R.string.about_delete)) }
+                TextButton(onClick = onReport) { Text(stringResource(R.string.report_title)) }
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },

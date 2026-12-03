@@ -1,6 +1,6 @@
 # Google Play — Data safety form answers
 
-Play Console → App content → Data safety. These answers match the code (version 2.0.0-alpha1: no analytics/ads/accounts; data stays on the phone and the user's own TV; the app makes no internet requests of its own).
+Play Console → App content → Data safety. These answers match the code (version 2.0.0-alpha1: no analytics/ads/accounts; data stays on the phone and the user's own TV; the only internet requests are the optional public debloat-list downloads from GitHub (api.github.com, raw.githubusercontent.com) when the user taps "Find a list for my TV"; links open in the browser; a problem report is a GitHub page the user posts themselves).
 
 | Question | Answer |
 |---|---|
