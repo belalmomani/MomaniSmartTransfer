@@ -13,3 +13,5 @@ This product includes software developed by third parties:
 - SPAKE2 over edwards25519 (com.flyfish233.crypto.spake2, this repository, Apache-2.0) follows the algorithm and the M/N points
   published in BoringSSL's crypto/curve25519/spake25519.c (ISC licence, Copyright (c) 2016, Google Inc.) and the Android Open Source
   Project's adb pairing code (Apache-2.0). No code from spake2-java (GPL-3.0) is used.
+
+- Icon shapes in ui/Icons.kt follow the Feather icon set (https://feathericons.com), MIT License, Copyright (c) 2013-2023 Cole Bemis.

@@ -103,4 +103,21 @@
     <string name="access_load">Show</string>
     <string name="access_unreadable">This TV doesn\'t let the app read the list.</string>
     <string name="access_none">No saved keys.</string>
+    <string name="tagline">Control your TV from your phone</string>
+    <string name="steps_title">Get started in 3 steps</string>
+    <string name="step_1">On the TV open Settings → About and tap “Build number” 7 times.</string>
+    <string name="step_2">Open Developer options and turn on Wireless debugging.</string>
+    <string name="step_3">Keep the phone and the TV on the same Wi-Fi, then pick your TV below.</string>
+    <string name="status_connected">Connected</string>
+    <string name="needs_pairing">Needs pairing</string>
+    <string name="ready">Ready to connect</string>
+    <string name="nothing_found_title">No TV found yet</string>
+    <string name="key_vol_down">Vol −</string>
+    <string name="key_vol_up">Vol +</string>
+    <string name="key_play">Play / Pause</string>
+    <string name="key_power">Power</string>
+    <string name="type_hint">Arabic and English both work</string>
+    <string name="type_placeholder">Type here, then send</string>
+    <string name="send_files_title">Send files to your TV</string>
+    <string name="no_log_title">Nothing sent yet</string>
 </resources>

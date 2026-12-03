@@ -103,4 +103,21 @@
     <string name="access_load">عرض</string>
     <string name="access_unreadable">لا يسمح هذا التلفزيون للتطبيق بقراءة القائمة.</string>
     <string name="access_none">لا توجد مفاتيح محفوظة.</string>
+    <string name="tagline">تحكّم بتلفزيونك من هاتفك</string>
+    <string name="steps_title">ابدأ في 3 خطوات</string>
+    <string name="step_1">على التلفزيون: الإعدادات ← حول ← اضغط «رقم الإصدار» 7 مرات.</string>
+    <string name="step_2">افتح خيارات المطوّر وفعّل التصحيح اللاسلكي.</string>
+    <string name="step_3">أبقِ الهاتف والتلفزيون على نفس شبكة الواي فاي ثم اختر تلفزيونك من الأسفل.</string>
+    <string name="status_connected">متصل</string>
+    <string name="needs_pairing">يحتاج اقتران</string>
+    <string name="ready">جاهز للاتصال</string>
+    <string name="nothing_found_title">لم يظهر تلفزيون بعد</string>
+    <string name="key_vol_down">صوت −</string>
+    <string name="key_vol_up">صوت +</string>
+    <string name="key_play">تشغيل / إيقاف</string>
+    <string name="key_power">الطاقة</string>
+    <string name="type_hint">العربية والإنجليزية كلتاهما مدعومة</string>
+    <string name="type_placeholder">اكتب هنا ثم أرسل</string>
+    <string name="send_files_title">أرسل الملفات إلى تلفزيونك</string>
+    <string name="no_log_title">لم يُرسل شيء بعد</string>
 </resources>

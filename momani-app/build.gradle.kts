@@ -14,8 +14,8 @@ android {
         applicationId = "com.momani.smarttransfer"
         minSdk = 26
         targetSdk = 37
-        versionCode = 102
-        versionName = "2.0.0-alpha3"
+        versionCode = 103
+        versionName = "2.0.0-alpha4"
     }
 
     val keystore = providers.environmentVariable("RELEASE_KEYSTORE").orNull
