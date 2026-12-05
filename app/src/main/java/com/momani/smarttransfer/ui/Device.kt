@@ -76,6 +76,7 @@ fun DeviceScreen(vm: MainViewModel) {
         Triple(R.string.tab_files, AppIcons.Send, 1),
         Triple(R.string.tab_apps, AppIcons.Apps, 2),
         Triple(R.string.tab_tweaks, AppIcons.Tune, 3),
+        Triple(R.string.tab_tv, AppIcons.Tv, 4),
     )
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -98,7 +99,8 @@ fun DeviceScreen(vm: MainViewModel) {
                 0 -> RemoteTab(vm)
                 1 -> FilesTab(vm)
                 2 -> AppsTab(vm)
-                else -> TweaksTab(vm)
+                3 -> TweaksTab(vm)
+                else -> StatsTab(vm)
             }
         }
     }
@@ -560,5 +562,96 @@ private fun DockCard(vm: MainViewModel) {
             },
             confirmButton = { TextButton(onClick = vm::closeDockPicker) { Text(stringResource(R.string.ok)) } },
         )
+    }
+}
+
+// ---------------------------------------------------------------- TV stats
+
+@Composable
+private fun StatsTab(vm: MainViewModel) {
+    LaunchedEffect(Unit) {
+        while (true) {
+            vm.loadStats()
+            kotlinx.coroutines.delay(4000)
+        }
+    }
+    val context = LocalContext.current
+    val st = vm.stats
+    fun size(kb: Long) = android.text.format.Formatter.formatShortFileSize(context, kb * 1024)
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (st == null) {
+            item { EmptyState(AppIcons.Tv, stringResource(R.string.stats_loading), stringResource(R.string.stats_loading_hint)) }
+        } else {
+            item { GaugeCard(AppIcons.Zap, stringResource(R.string.stats_memory), st.ramFraction, stringResource(R.string.stats_used_of, size(st.ramUsedKb), size(st.ramTotalKb))) }
+            item { GaugeCard(AppIcons.Download, stringResource(R.string.stats_storage), st.storageFraction, stringResource(R.string.stats_used_of, size(st.storageUsedKb), size(st.storageTotalKb))) }
+            item {
+                SoftCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconTile(AppIcons.Tv)
+                        Spacer(Modifier.width(12.dp))
+                        Text(stringResource(R.string.stats_screen), style = MaterialTheme.typography.titleMedium)
+                    }
+                    Text(
+                        listOfNotNull(st.screen, st.density?.let { "$it dpi" }).joinToString(" · ").ifEmpty { "—" },
+                        style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+            item {
+                SoftCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconTile(AppIcons.Tune)
+                        Spacer(Modifier.width(12.dp))
+                        Text(stringResource(R.string.stats_system), style = MaterialTheme.typography.titleMedium)
+                    }
+                    val info = vm.info
+                    if (info != null) StatLine(stringResource(R.string.stats_model), info.title.ifBlank { "—" })
+                    if (info != null) StatLine("Android", "${info.androidVersion} (API ${info.sdk})")
+                    if (st.cores > 0) StatLine(stringResource(R.string.stats_cores), st.cores.toString())
+                    st.load?.let { StatLine(stringResource(R.string.stats_load), it) }
+                    st.uptimeSeconds?.let { StatLine(stringResource(R.string.stats_uptime), uptime(it)) }
+                    st.temperatureC?.let { StatLine(stringResource(R.string.stats_temp), "%.0f °C".format(it)) }
+                }
+            }
+        }
+    }
+}
+
+private fun uptime(seconds: Long): String {
+    val d = seconds / 86400
+    val h = seconds % 86400 / 3600
+    val m = seconds % 3600 / 60
+    return if (d > 0) "${d}d ${h}h" else if (h > 0) "${h}h ${m}m" else "${m}m"
+}
+
+@Composable
+private fun StatLine(label: String, value: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun GaugeCard(icon: ImageVector, title: String, fraction: Float, detail: String) {
+    val color = when {
+        fraction < 0.7f -> Brand.Ok
+        fraction < 0.9f -> Brand.Warn
+        else -> Brand.Bad
+    }
+    SoftCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconTile(icon)
+            Spacer(Modifier.width(12.dp))
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Text("${(fraction * 100).toInt()}%", style = MaterialTheme.typography.titleLarge, color = color)
+        }
+        androidx.compose.material3.LinearProgressIndicator(
+            progress = { fraction.coerceIn(0f, 1f) },
+            modifier = Modifier.fillMaxWidth().height(10.dp).clip(CircleShape),
+            color = color,
+            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+        )
+        Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

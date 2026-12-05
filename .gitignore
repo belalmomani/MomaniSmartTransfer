@@ -4,3 +4,6 @@ local.properties
 *.jks
 *.keystore
 .idea/
+
+# keep the shared debug key, ignore everything else
+!app/debug.keystore

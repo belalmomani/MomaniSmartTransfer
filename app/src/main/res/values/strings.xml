@@ -42,7 +42,6 @@
     <string name="choose_files">Choose files</string>
     <string name="sending_file">Sending %1$d of %2$d: %3$s</string>
     <string name="tab_apps">Apps</string>
-    <string name="type_failed">The TV couldn\'t type that. Tap a text field on the TV first, then try again.</string>
     <string name="transfer_log">Transfer log</string>
     <string name="clear_log">Clear</string>
     <string name="no_log">Nothing sent yet.</string>
@@ -156,4 +155,21 @@
     <string name="tag_suggested">suggested</string>
     <string name="history_title">Turned off by this app (%1$d)</string>
     <string name="history_restore">Restore</string>
+    <string name="tab_tv">TV</string>
+    <string name="typing">Typing on the TV…</string>
+    <string name="type_needs_field">Open a text box on the TV and press OK so its keyboard appears, then send again.</string>
+    <string name="type_install_failed">Couldn\'t prepare the TV for Arabic typing. Check the TV allows installing apps over ADB.</string>
+    <string name="ime_label">Momani TV keyboard (used on the TV only)</string>
+    <string name="stats_loading">Reading the TV…</string>
+    <string name="stats_loading_hint">Memory, storage and screen details appear here.</string>
+    <string name="stats_memory">Memory (RAM)</string>
+    <string name="stats_storage">Storage</string>
+    <string name="stats_screen">Screen</string>
+    <string name="stats_system">System</string>
+    <string name="stats_used_of">%1$s used of %2$s</string>
+    <string name="stats_model">Model</string>
+    <string name="stats_cores">CPU cores</string>
+    <string name="stats_load">Load</string>
+    <string name="stats_uptime">On for</string>
+    <string name="stats_temp">Temperature</string>
 </resources>

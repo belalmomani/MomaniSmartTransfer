@@ -11,12 +11,21 @@ android {
         applicationId = "com.momani.smarttransfer"
         minSdk = 26
         targetSdk = 37
-        versionCode = 104
-        versionName = "2.0.0-alpha5"
+        versionCode = 105
+        versionName = "2.0.0-alpha6"
     }
 
     val keystore = providers.environmentVariable("RELEASE_KEYSTORE").orNull
     signingConfigs {
+        // One fixed debug key, committed with the project: every build (any machine, any CI run) has the same
+        // signature, so a new APK installs over the old one without uninstalling.
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+        // The Google Play upload key comes from the environment (GitHub secrets); it is never stored in the project.
         if (keystore != null) {
             create("release") {
                 storeFile = file(keystore)
@@ -28,6 +37,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             // Minification returns once the ADB layer is verified on a real TV (see docs/ROADMAP.md).

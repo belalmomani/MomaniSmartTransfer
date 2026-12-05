@@ -19,7 +19,10 @@ import com.momani.smarttransfer.adb.ApkPackage
 import com.momani.smarttransfer.adb.DebloatLists
 import com.momani.smarttransfer.adb.launchApp
 import com.momani.smarttransfer.adb.listUserPackages
+import com.momani.smarttransfer.adb.Stats
 import com.momani.smarttransfer.adb.TextInput
+import com.momani.smarttransfer.adb.TvStats
+import com.momani.smarttransfer.adb.TypeResult
 import com.momani.smarttransfer.adb.Tweaks
 import com.momani.smarttransfer.adb.TvApp
 import com.momani.smarttransfer.adb.listApps
@@ -86,6 +89,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     var listFolders by mutableStateOf<List<String>?>(null); private set
     var suggested by mutableStateOf<Set<String>>(emptySet()); private set
     var suggestedName by mutableStateOf<String?>(null); private set
+
+    var stats by mutableStateOf<TvStats?>(null); private set
+    private var statsBusy = false
 
     var dns by mutableStateOf<Tweaks.Dns?>(null); private set
     var dnsHost by mutableStateOf("dns.google")
@@ -156,6 +162,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         apps = emptyList()
         selected.clear()
         dns = null
+        stats = null
         dock = emptyList()
         dockPicker = null
         suggested = emptySet()
@@ -199,7 +206,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             message = str(R.string.cant_type)
             return
         }
-        viewModelScope.launch { if (!TextInput.type(getApplication(), s, text)) message = str(R.string.type_failed) }
+        viewModelScope.launch {
+            val needsKeyboard = !com.momani.smarttransfer.adb.typeable(text)
+            if (needsKeyboard) busy = str(R.string.typing)
+            val result = TextInput.type(getApplication(), s, text)
+            busy = null
+            when (result) {
+                TypeResult.OK -> {}
+                TypeResult.NO_FIELD -> message = str(R.string.type_needs_field)
+                TypeResult.INSTALL_FAILED -> message = str(R.string.type_install_failed)
+                TypeResult.FAILED -> message = str(R.string.key_failed)
+            }
+        }
     }
 
     fun sendFiles(uris: List<Uri>) {
@@ -389,6 +407,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             accessKeys = runCatching { Tweaks.authorizedKeys(s) }.getOrNull()
             accessLoaded = true
+        }
+    }
+
+    fun loadStats() {
+        val s = session ?: return
+        if (statsBusy) return
+        statsBusy = true
+        viewModelScope.launch {
+            stats = runCatching { Stats.read(s) }.getOrNull() ?: stats
+            statsBusy = false
         }
     }
 

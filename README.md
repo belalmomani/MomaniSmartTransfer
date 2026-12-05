@@ -10,3 +10,5 @@ history under the tag `legacy-gpl-1.0` (create it before replacing the files: `g
 - Roadmap and known gaps: `docs/ROADMAP.md`
 - Play submission: `docs/play/`
 
+
+Signing and publishing: `docs/SIGNING.md`.

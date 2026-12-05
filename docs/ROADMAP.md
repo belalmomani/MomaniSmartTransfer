@@ -11,6 +11,9 @@ Tweaks tab (Private DNS with automatic rollback, faster animations, clear caches
 Phase 4 (done, untested on a TV): suggested debloat lists (cleanyourtv, downloaded on demand and reviewed by the user), per-app Restore history,
 remote "My apps" dock, Report a problem (prefilled GitHub issue), first-run welcome screen, more unit tests.
 
+Phase 5 (done, untested on a TV): fixed debug signing key (updates install over each other), TV tab with live RAM / storage / screen / load / uptime,
+Arabic typing through a screen-less keyboard that the app installs on the TV (replaces the earlier injection attempt, which Android ignores).
+
 ## Still missing compared with the old (GPL) app
 - Default launcher switch, connected devices list, removing a trusted key from inside the app, TV/streaming-stick icons per device type
 

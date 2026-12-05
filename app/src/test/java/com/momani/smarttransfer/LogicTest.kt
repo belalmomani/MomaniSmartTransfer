@@ -46,3 +46,22 @@ class LogicTest {
         assertFalse(Tweaks.validHostname("localhost"))
     }
 }
+
+class StatsTest {
+    @Test fun readsMeminfo() {
+        val (total, available) = com.momani.smarttransfer.adb.Stats.parseMeminfo("MemTotal:  1948660 kB\nMemFree:  100 kB\nMemAvailable:   812340 kB\n")
+        assertEquals(1948660L, total)
+        assertEquals(812340L, available)
+    }
+
+    @Test fun readsDfEvenWhenTheDeviceNameWraps() {
+        val text = "Filesystem       1K-blocks     Used Available Use% Mounted on\n/dev/block/dm-47\n   11834000  3400000   8300000  30% /data"
+        assertEquals(11834000L to 3400000L, com.momani.smarttransfer.adb.Stats.parseDf(text))
+    }
+
+    @Test fun readsScreenAndDensity() {
+        assertEquals("1920×1080", com.momani.smarttransfer.adb.Stats.parseScreen("Physical size: 1920x1080"))
+        assertEquals("1280×720", com.momani.smarttransfer.adb.Stats.parseScreen("Physical size: 1920x1080\nOverride size: 1280x720"))
+        assertEquals(240, com.momani.smarttransfer.adb.Stats.parseDensity("Physical density: 240"))
+    }
+}
